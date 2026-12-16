@@ -1,2 +1,4 @@
 *.vcd
 *_sim
+*.vvp
+*.vcd

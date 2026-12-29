@@ -28,3 +28,13 @@ From the repository root (`systemverilog-bus-protocols`):
 iverilog -g2012 -o sim.out protocols/spi_master/spi_master.sv protocols/apb-spi-bridge/apb_spi_bridge.sv protocols/apb-spi-bridge/tb_apb_spi_bridge.sv
 vvp sim.out
 gtkwave tb_apb_spi_bridge.vcd
+```
+
+## Synthesis Results (Yosys)
+
+Synthesized with **Yosys 0.72+148** (`synth -top apb_spi_bridge; stat`), including the instantiated `spi_master` submodule:
+
+* **Total cells (full hierarchy):** 305 (146 local bridge + 159 `spi_master`)
+* **Flip-flops (`$_DFF*` / `$_DFFE*`):** 69 (28 local bridge + 41 `spi_master`) * **Latches (`$_DLATCH*`):** 0
+* **Combinational cells:** 236
+* **Design check:** 0 problems reported

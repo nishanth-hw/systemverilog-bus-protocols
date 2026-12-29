@@ -41,3 +41,13 @@ Compile, run, and view waveforms using Icarus Verilog (`-g2012`) and GTKWave:
 iverilog -g2012 -o axi4_lite_sim axi4_lite.sv axi4_lite_tb.sv
 vvp axi4_lite_sim
 gtkwave axi4_lite.vcd
+```
+
+## Synthesis Results (Yosys)
+
+Synthesized with **Yosys 0.72+148** (`synth -top axi4_lite; stat`):
+
+* **Total cells (generic gates):** 577
+* **Flip-flops (`$_DFF*` / `$_DFFE*`):** 213 * **Latches (`$_DLATCH*`):** 0
+* **Combinational cells:** 364
+* **Design check:** 0 problems reported

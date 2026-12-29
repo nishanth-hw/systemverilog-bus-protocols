@@ -57,3 +57,13 @@ The self-checking testbench (`tb_spi_slave.sv`) emulates an SPI Master across al
 iverilog -g2012 -o spi_slave.out spi_slave.sv tb_spi_slave.sv
 vvp spi_slave.out
 gtkwave spi_slave.vcd
+```
+
+## Synthesis Results (Yosys)
+
+Synthesized with **Yosys 0.72+148** (`synth -top spi_slave; stat`):
+
+* **Total cells (generic gates):** 107
+* **Flip-flops (`$_DFF*` / `$_DFFE*` / `$_ALDFF*`):** 40 * **Latches (`$_DLATCH*`):** 0
+* **Combinational cells:** 67
+* **Design check:** 0 problems reported
